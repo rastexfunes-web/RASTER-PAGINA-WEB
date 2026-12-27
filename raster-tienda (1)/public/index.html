@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RASTER Uniformes</title>
+<link rel="preload" href="/fonts/roboto-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/img/icono-192.png">
+<link rel="apple-touch-icon" href="/img/icono-192.png">
+<meta name="description" content="Uniformes escolares RASTER. Elegí tu colegio, armá tu pedido y pagá online con Mercado Pago.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Yellowtail&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A1A1A; --blue: #1D4ED8; --sky: #EDEDED; --white: #FFFFFF;
+    --gray: #6B6B6B; --light: #F3F3F3; --border: #DCDCDC;
+    --green: #16A34A; --red: #DC2626; --accent: #7DD3FC; --mp: #009EE3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--navy); min-height: 100vh; }
+  button { font-family: inherit; }
+  .topbar { background: #0E0E0E; color: rgba(255,255,255,0.82); font-size: 13px; padding: 7px 12px; letter-spacing: .3px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 20px; }
+  .topbar a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .topbar a:hover { color: #FFFFFF; text-decoration: underline; }
+  .topbar svg { width: 14px; height: 14px; flex-shrink: 0; }
+  header { background: var(--navy); color: white; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+  .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; color: var(--accent); white-space: nowrap; padding: 0; }
+  @font-face { font-family: 'Raster'; src: url('/fonts/roboto-condensed-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  .logo-word { font-family: 'Raster', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #FFFFFF; font-size: 30px; letter-spacing: 1px; line-height: 1; }
+  .logo-sub { font-family: 'Big Shoulders Display', 'Sora', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 3px; }
+  .cart-btn { background: var(--blue); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .cart-count { background: var(--accent); color: var(--navy); border-radius: 50%; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; padding: 0 4px; }
+  .hero { background: linear-gradient(145deg, #111111 0%, #2E2E2E 55%, #555555 100%); color: white; padding: 52px 20px; text-align: center; }
+  /* "Bienvenido": Brush Script MT si la compu la tiene instalada; si no, Yellowtail (gratuita, de Google) */
+  @font-face { font-family: 'Script Bienvenida'; src: local('Brush Script MT Italic'), local('BrushScriptMT-Italic'), local('Brush Script MT'), local('BrushScriptMT'); }
+  .hero p.sub { font-family: 'Script Bienvenida', 'Yellowtail', cursive; font-size: clamp(30px, 5vw, 42px); line-height: 1; color: var(--accent); margin-bottom: 6px; }
+  .hero h1 { font-family: 'Sora', sans-serif; font-size: clamp(30px, 6vw, 54px); font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero h1.logo-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 14px; }
+  .logo-hero .hero-word { font-family: 'Raster', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #FFFFFF; font-size: clamp(76px, 17vw, 150px); line-height: .92; letter-spacing: 2px; text-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  .logo-hero .hero-sub { font-family: 'Big Shoulders Display', 'Sora', sans-serif; font-size: clamp(26px, 5vw, 40px); font-weight: 800; letter-spacing: 8px; padding-left: 8px; }
+  .hero p.desc { color: rgba(255,255,255,0.78); font-size: 16px; max-width: 520px; margin: 0 auto; }
+  .steps { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .steps span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+  .section-title { font-family: 'Big Shoulders Display', 'Sora', sans-serif; font-size: 34px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  /* Menús con tipografía deportiva */
+  header .cart-btn, .hero .steps span, main .back-btn { font-family: 'Big Shoulders Display', 'DM Sans', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  header .cart-btn { font-size: 17px; }
+  header .cart-btn { background: var(--sky); color: var(--navy); padding: 4px 12px 4px 6px; height: 50px; gap: 6px; position: relative; }
+  header .cart-btn:hover { background: white; }
+  .cart-img { width: 46px; height: 46px; object-fit: contain; display: block; }
+  header .cart-btn .cart-count { background: var(--blue); color: white; }
+  .hero .steps span { font-size: 16px; }
+  main .back-btn { font-size: 18px; }
+  .schools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .school-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; text-align: left; transition: box-shadow .2s, transform .2s; width: 100%; color: inherit; }
+  .school-card:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.12); transform: translateY(-2px); }
+  .school-badge { width: 58px; height: 58px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 22px; overflow: hidden; background: var(--blue); }
+  .school-badge img { width: 100%; height: 100%; object-fit: contain; background: white; }
+  .school-name { font-weight: 700; font-size: 16px; }
+  .school-sub { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .school-count { font-size: 12px; color: var(--blue); font-weight: 600; margin-top: 6px; }
+  .school-banner { border-radius: 18px; color: white; padding: 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 22px; background: var(--blue); }
+  .school-banner .school-badge { background: rgba(255,255,255,0.18); }
+  .school-banner h2 { font-family: 'Sora', sans-serif; font-size: clamp(22px, 4vw, 30px); font-weight: 800; }
+  .school-banner p { opacity: .85; font-size: 14px; }
+  .back-btn { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 14px; padding: 4px 0; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .product-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+  .product-img { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 56px; background: var(--sky); }
+  .product-img img { width: 100%; height: 100%; object-fit: contain; background: white; }
+  .product-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .product-name { font-weight: 700; font-size: 15px; }
+  .product-desc { font-size: 12px; color: var(--gray); }
+  .product-price { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--blue); }
+  .product-price small { font-size: 12px; color: var(--gray); font-family: 'DM Sans', sans-serif; font-weight: 500; }
+  .field-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--gray); }
+  .size-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .size-chip { min-width: 40px; padding: 7px 8px; border: 2px solid var(--border); border-radius: 8px; background: white; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--navy); }
+  .size-chip.active { border-color: var(--blue); background: var(--blue); color: white; }
+  .qty-row { display: flex; align-items: center; gap: 8px; }
+  .qty-btn { background: var(--light); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 18px; color: var(--navy); }
+  .qty-val { min-width: 32px; text-align: center; font-weight: 700; }
+  .add-btn { background: var(--blue); color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 700; width: 100%; margin-top: auto; }
+  .add-btn:hover { background: var(--navy); }
+  .state { text-align: center; color: var(--gray); padding: 48px 12px; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; }
+  .overlay.open { display: flex; }
+  .drawer-wrap { justify-content: flex-end; }
+  .drawer { background: white; width: 100%; max-width: 420px; height: 100%; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 14px; animation: slideIn .25s ease; }
+  @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+  .drawer-title { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gray); line-height: 1; }
+  .cart-item { border-bottom: 1px solid var(--border); padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; }
+  .ci-name { font-weight: 700; font-size: 14px; }
+  .ci-detail { font-size: 12px; color: var(--gray); }
+  .ci-price { font-weight: 700; color: var(--blue); text-align: right; white-space: nowrap; }
+  .ci-actions { display: flex; align-items: center; gap: 8px; }
+  .ci-actions .qty-btn { width: 28px; height: 28px; font-size: 15px; }
+  .remove-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: underline; justify-self: end; align-self: center; }
+  .cart-total { background: linear-gradient(135deg, var(--navy), var(--blue)); color: white; padding: 16px 18px; border-radius: 14px; display: flex; justify-content: space-between; font-weight: 800; font-size: 19px; }
+  .primary-btn { background: var(--green); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%; }
+  .primary-btn:disabled { opacity: .6; cursor: wait; }
+  .mp-btn { background: var(--mp); }
+  .link-btn { background: none; border: none; color: var(--gray); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 8px; width: 100%; }
+  .modal-wrap { align-items: center; justify-content: center; padding: 16px; z-index: 300; }
+  .modal { background: white; border-radius: 20px; padding: 28px; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+  .modal h2 { font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+  .modal .sub { font-size: 13px; color: var(--gray); margin-bottom: 18px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; color: var(--gray); }
+  .form-group input { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; color: var(--navy); }
+  .form-group input:focus { outline: none; border-color: var(--blue); }
+  .opt { text-transform: none; font-weight: 500; letter-spacing: 0; }
+  .summary { background: var(--sky); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 13px; margin: 6px 0 14px; }
+  .summary div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .summary .tot { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; font-weight: 800; font-size: 15px; }
+  .form-error { color: var(--red); font-size: 13px; font-weight: 600; margin-bottom: 10px; min-height: 1em; }
+  .secure { font-size: 12px; color: var(--gray); text-align: center; margin-top: 10px; }
+  .result { text-align: center; }
+  .result .icon { font-size: 60px; margin-bottom: 6px; }
+  .result p { color: var(--gray); margin: 8px 0 18px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); visibility: hidden; background: var(--navy); color: white; padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 999; transition: transform .3s ease; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
+  .head-right { display: flex; align-items: center; gap: 8px; }
+  .sound-btn { background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.25); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; font-size: 17px; }
+  footer { text-align: center; font-size: 12px; color: var(--gray); padding: 24px 16px 32px; }
+  /* ---------- panel de administración ---------- */
+  .adm { position: fixed; inset: 0; background: var(--light); z-index: 600; overflow-y: auto; display: none; }
+  .adm.open { display: block; }
+  .adm-bar { background: var(--navy); color: white; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; position: sticky; top: 0; z-index: 2; }
+  .adm-bar b { font-family: 'Raster', 'Roboto Condensed', sans-serif; font-size: 20px; letter-spacing: .5px; }
+  .adm-bar button { white-space: nowrap; background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .adm-wrap { max-width: 900px; margin: 0 auto; padding: 18px 16px 60px; }
+  .adm-login { max-width: 340px; margin: 60px auto; background: white; border: 1px solid var(--border); border-radius: 16px; padding: 26px; text-align: center; }
+  .adm-login h2 { font-family: 'Raster', 'Roboto Condensed', sans-serif; font-size: 26px; margin-bottom: 6px; }
+  .adm-login p { color: var(--gray); font-size: 13px; margin-bottom: 16px; }
+  .adm-in { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; color: var(--navy); background: white; }
+  .adm-in:focus { outline: none; border-color: var(--blue); }
+  .adm-btn { background: var(--blue); color: white; border: none; border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .adm-btn:disabled { opacity: .6; cursor: wait; }
+  .adm-btn.sec { background: white; color: var(--navy); border: 2px solid var(--border); }
+  .adm-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .adm-tab { flex: 1; padding: 11px; border-radius: 10px; border: 2px solid var(--border); background: white; font-weight: 700; cursor: pointer; font-size: 14px; color: var(--navy); }
+  .adm-tab.on { background: var(--navy); border-color: var(--navy); color: white; }
+  .adm-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .adm-tools select { flex: 1; min-width: 180px; }
+  .adm-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 130px 1fr; gap: 14px; }
+  .adm-card.oculto { opacity: .7; border-style: dashed; }
+  .adm-foto { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .adm-foto .ph { width: 130px; height: 130px; border-radius: 10px; background: var(--sky); display: flex; align-items: center; justify-content: center; font-size: 40px; overflow: hidden; border: 1px solid var(--border); }
+  .adm-foto .ph img { width: 100%; height: 100%; object-fit: contain; background: white; }
+  .adm-foto label { text-align: center; background: var(--sky); border: 1px solid var(--border); border-radius: 8px; padding: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .adm-foto input[type=file] { display: none; }
+  .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .adm-grid .full { grid-column: 1 / -1; }
+  .adm-f label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--gray); margin-bottom: 4px; }
+  .adm-f small { display: block; color: var(--gray); font-size: 11px; margin-top: 3px; }
+  .adm-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .adm-chk { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .adm-chk input { width: 18px; height: 18px; }
+  .adm-msg { font-size: 13px; font-weight: 600; }
+  .adm-msg.ok { color: var(--green); } .adm-msg.err { color: var(--red); }
+  .adm-color { display: flex; gap: 8px; align-items: center; }
+  .adm-color input[type=color] { width: 46px; height: 40px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: white; }
+  @media (max-width: 560px) {
+    .adm-bar b { font-size: 16px; }
+    .adm-bar .larga { display: none; }
+    .adm-card { grid-template-columns: 1fr; }
+    .adm-foto { flex-direction: row; align-items: center; }
+    .adm-foto .ph { width: 96px; height: 96px; flex-shrink: 0; }
+    .adm-foto label { flex: 1; }
+    .adm-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) { .logo-sub { display: none; } }
+  @media (max-width: 520px) {
+    .logo-word { font-size: 26px; }
+    .logo-sub { font-size: 17px; letter-spacing: 1.5px; }
+    .logo { gap: 6px; }
+    header { padding: 0 12px; }
+    header .cart-btn { padding: 3px 10px 3px 4px; height: 46px; }
+    .cart-img { width: 42px; height: 42px; }
+    .sound-btn { width: 36px; height: 36px; font-size: 15px; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .product-img { height: 140px; font-size: 40px; }
+    .product-body { padding: 12px; }
+    .product-price { font-size: 18px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .modal { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="https://www.google.com/maps/search/?api=1&amp;query=Irigoyen+y+Santa+Fe%2C+Funes%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Irigoyen esquina Santa Fe (Funes - Santa Fe)</a><a href="https://wa.me/5493413775223" target="_blank" rel="noopener" aria-label="WhatsApp 341 377-5223"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>341 377-5223</a></div>
+<header>
+  <button class="logo" onclick="irA('')" aria-label="RASTER Uniformes - inicio"><span class="logo-word">RASTER</span><span class="logo-sub">UNIFORMES</span></button>
+  <div class="head-right">
+    <button class="sound-btn" id="soundBtn" onclick="alternarSonido()" aria-label="Sonido" title="Música on/off">🔊</button>
+    <button class="cart-btn" onclick="abrirCarrito()" aria-label="Ver carrito"><img class="cart-img" src="/img/carrito-96.png" srcset="/img/carrito-96.png 1x, /img/carrito-192.png 2x" alt=""><span class="cart-label">Carrito</span><span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <p class="sub">Bienvenido a</p>
+  <h1 class="logo-hero"><span class="hero-word">RASTER</span><span class="hero-sub">UNIFORMES</span></h1>
+  <p class="desc">Elegí tu colegio, armá tu pedido con talle y cantidad, y pagá online con Mercado Pago.</p>
+  <div class="steps"><span>1 · Elegí tu colegio</span><span>2 · Armá el carrito</span><span>3 · Pagá con Mercado Pago</span></div>
+</div>
+
+<main id="app"><div class="state">Cargando colegios…</div></main>
+
+<footer>RASTER Uniformes · Irigoyen esquina Santa Fe, Funes · <a href="https://wa.me/5493413775223" target="_blank" rel="noopener" style="color:inherit">WhatsApp 341 377-5223</a></footer>
+
+<!-- CARRITO -->
+<div class="overlay drawer-wrap" id="cartOverlay" onclick="if(event.target===this)cerrarCarrito()">
+  <div class="drawer">
+    <div class="drawer-head"><div class="drawer-title">Tu pedido</div><button class="close-btn" onclick="cerrarCarrito()" aria-label="Cerrar">×</button></div>
+    <div id="cartItems"></div>
+    <div id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- DATOS DEL CLIENTE -->
+<div class="overlay modal-wrap" id="checkoutOverlay">
+  <div class="modal">
+    <h2>Tus datos</h2>
+    <p class="sub">Los usamos para preparar y entregarte el pedido.</p>
+    <form id="checkoutForm" onsubmit="pagar(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group"><label for="fNombre">Nombre</label><input id="fNombre" autocomplete="given-name" required maxlength="50"></div>
+        <div class="form-group"><label for="fApellido">Apellido</label><input id="fApellido" autocomplete="family-name" required maxlength="50"></div>
+      </div>
+      <div class="form-group"><label for="fTel">Teléfono / WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="341 1234567" required maxlength="30"></div>
+      <div class="form-group"><label for="fEmail">Email <span class="opt">(opcional)</span></label><input id="fEmail" type="email" autocomplete="email" maxlength="80"></div>
+      <div class="form-group"><label for="fAlumno">Alumno y curso <span class="opt">(opcional)</span></label><input id="fAlumno" placeholder="Ej: Juana Pérez · 3° B" maxlength="100"></div>
+      <div class="summary" id="checkoutSummary"></div>
+      <div class="form-error" id="formError"></div>
+      <button type="submit" class="primary-btn mp-btn" id="payBtn">Pagar con Mercado Pago</button>
+      <button type="button" class="link-btn" onclick="cerrarCheckout()">Volver al carrito</button>
+      <p class="secure">🔒 El pago se hace en la página segura de Mercado Pago. Podés pagar con tarjeta, débito, dinero en cuenta o efectivo.</p>
+    </form>
+  </div>
+</div>
+
+<!-- RESULTADO DEL PAGO -->
+<div class="overlay modal-wrap" id="resultOverlay">
+  <div class="modal result" id="resultBox"></div>
+</div>
+
+<!-- PANEL DE ADMINISTRACIÓN (se abre con ?admin al final de la dirección) -->
+<div class="adm" id="adm" role="dialog" aria-label="Panel de administración"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CART_KEY = 'jbc_carrito_v1';
+let catalogo = { colegios: [], productos: [] };
+let carrito = leerCarrito();
+const seleccion = {}; // talle y cantidad elegidos en cada tarjeta
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const plata = n => '$ ' + Number(n || 0).toLocaleString('es-AR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const urlSegura = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const colorSeguro = c => /^#[0-9a-f]{3,8}$/i.test(String(c || '').trim()) ? String(c).trim() : '';
+const iniciales = n => String(n).split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '🏫';
+function leerCarrito() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
+function guardarCarrito() { try { localStorage.setItem(CART_KEY, JSON.stringify(carrito)); } catch (e) {} actualizarContador(); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function precioDe(p, talle) {
+  if (p.talles_ninos.includes(talle)) return p.precio_ninos;
+  if (p.talles_adultos.includes(talle)) return p.precio_adultos;
+  return null;
+}
+const tallesDe = p => [...p.talles_ninos, ...p.talles_adultos];
+const colegioPorId = id => catalogo.colegios.find(c => c.id === id);
+const productoDe = it => catalogo.productos.find(p => p.id === it.productoId && p.colegio === it.colegioId);
+
+/* ---------- navegación (#/colegio-id) ---------- */
+function irA(colegioId) { location.hash = colegioId ? '#/' + colegioId : ''; }
+window.addEventListener('hashchange', render);
+
+function render() {
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const col = id && colegioPorId(id);
+  $('hero').style.display = col ? 'none' : '';
+  col ? renderColegio(col) : renderInicio();
+  window.scrollTo(0, 0);
+}
+
+function badge(c) {
+  const logo = urlSegura(c.logo);
+  return `<div class="school-badge" style="${colorSeguro(c.color) ? 'background:' + colorSeguro(c.color) : ''}">${logo ? `<img src="${esc(logo)}" alt="">` : esc(iniciales(c.nombre))}</div>`;
+}
+
+function renderInicio() {
+  if (!catalogo.colegios.length) { $('app').innerHTML = '<div class="state">Todavía no hay colegios cargados.</div>'; return; }
+  $('app').innerHTML = `<h2 class="section-title">Elegí tu colegio</h2>
+    <div class="schools-grid">${catalogo.colegios.map(c => {
+      const n = catalogo.productos.filter(p => p.colegio === c.id).length;
+      return `<button class="school-card" onclick="irA('${esc(c.id)}')">${badge(c)}
+        <div><div class="school-name">${esc(c.nombre)}</div>${c.subtitulo ? `<div class="school-sub">${esc(c.subtitulo)}</div>` : ''}
+        <div class="school-count">${n} ${n === 1 ? 'prenda' : 'prendas'} →</div></div></button>`;
+    }).join('')}</div>`;
+}
+
+function renderColegio(c) {
+  const prods = catalogo.productos.filter(p => p.colegio === c.id);
+  const color = colorSeguro(c.color);
+  $('app').innerHTML = `<button class="back-btn" onclick="irA('')">← Todos los colegios</button>
+    <div class="school-banner" style="${color ? `background:linear-gradient(135deg,var(--navy),${color})` : ''}">${badge(c)}
+      <div><h2>${esc(c.nombre)}</h2>${c.subtitulo ? `<p>${esc(c.subtitulo)}</p>` : ''}</div></div>
+    ${prods.length ? `<div class="products-grid">${prods.map(tarjeta).join('')}</div>` : '<div class="state">Este colegio todavía no tiene prendas cargadas.</div>'}`;
+}
+
+function claveSel(p) { return p.colegio + '|' + p.id; }
+
+function tarjeta(p) {
+  const k = claveSel(p);
+  const s = seleccion[k] || (seleccion[k] = { talle: null, cant: 1 });
+  const precios = [p.precio_ninos, p.precio_adultos].filter((v, i) => v > 0 && [p.talles_ninos, p.talles_adultos][i].length);
+  const min = Math.min(...precios), max = Math.max(...precios);
+  const precioTxt = s.talle ? plata(precioDe(p, s.talle)) : (min === max ? plata(min) : `<small>desde</small> ${plata(min)}`);
+  const foto = urlSegura(p.foto);
+  return `<div class="product-card" id="card-${esc(k)}">
+    <div class="product-img">${foto ? `<img src="${esc(foto)}" alt="${esc(p.nombre)}" loading="lazy">` : '👕'}</div>
+    <div class="product-body">
+      <div class="product-name">${esc(p.nombre)}</div>
+      ${p.descripcion ? `<div class="product-desc">${esc(p.descripcion)}</div>` : ''}
+      <div class="product-price">${precioTxt}</div>
+      <div class="field-label">Talle</div>
+      <div class="size-grid">${tallesDe(p).map(t => `<button class="size-chip${s.talle === t ? ' active' : ''}" onclick="elegirTalle('${esc(k)}','${esc(t)}')">${esc(t)}</button>`).join('')}</div>
+      <div class="field-label">Cantidad</div>
+      <div class="qty-row"><button class="qty-btn" onclick="cambiarCant('${esc(k)}',-1)" aria-label="Menos">−</button><span class="qty-val">${s.cant}</span><button class="qty-btn" onclick="cambiarCant('${esc(k)}',1)" aria-label="Más">+</button></div>
+      <button class="add-btn" onclick="agregar('${esc(k)}')">Agregar al carrito</button>
+    </div></div>`;
+}
+
+function prodPorClave(k) { const [col, id] = k.split('|'); return catalogo.productos.find(p => p.colegio === col && p.id === id); }
+function redibujar(k) { const p = prodPorClave(k); const el = $('card-' + k); if (p && el) el.outerHTML = tarjeta(p); }
+function elegirTalle(k, t) { seleccion[k].talle = t; redibujar(k); }
+function cambiarCant(k, d) { const s = seleccion[k]; s.cant = Math.min(99, Math.max(1, s.cant + d)); redibujar(k); }
+
+function agregar(k) {
+  const p = prodPorClave(k), s = seleccion[k];
+  if (!s.talle) { toast('Elegí un talle primero'); return; }
+  const ex = carrito.find(i => i.colegioId === p.colegio && i.productoId === p.id && i.talle === s.talle);
+  if (ex) ex.cantidad = Math.min(99, ex.cantidad + s.cant);
+  else carrito.push({ colegioId: p.colegio, productoId: p.id, talle: s.talle, cantidad: s.cant });
+  guardarCarrito();
+  toast(`✓ ${p.nombre} talle ${s.talle} ×${s.cant} agregado`);
+  seleccion[k] = { talle: null, cant: 1 }; redibujar(k);
+}
+
+/* ---------- carrito ---------- */
+function lineas() {
+  return carrito.map((it, idx) => {
+    const p = productoDe(it); if (!p) return null;
+    const precio = precioDe(p, it.talle); if (!precio) return null;
+    const c = colegioPorId(it.colegioId);
+    return { idx, it, p, precio, colegio: c ? c.nombre : '', sub: precio * it.cantidad };
+  }).filter(Boolean);
+}
+function total() { return lineas().reduce((s, l) => s + l.sub, 0); }
+function actualizarContador() { $('cartCount').textContent = carrito.reduce((s, i) => s + i.cantidad, 0); }
+
+function limpiarInvalidos() {
+  const validos = new Set(lineas().map(l => l.idx));
+  const antes = carrito.length;
+  carrito = carrito.filter((_, i) => validos.has(i));
+  if (carrito.length !== antes) { guardarCarrito(); toast('Sacamos del carrito prendas que ya no están disponibles'); }
+}
+
+function renderCarrito() {
+  const ls = lineas();
+  if (!ls.length) {
+    $('cartItems').innerHTML = '<div class="state">Tu carrito está vacío.<br>Elegí tu colegio y sumá prendas.</div>';
+    $('cartFooter').innerHTML = ''; return;
+  }
+  $('cartItems').innerHTML = ls.map(l => `<div class="cart-item">
+      <div><div class="ci-name">${esc(l.p.nombre)}</div><div class="ci-detail">${esc(l.colegio)} · Talle <b>${esc(l.it.talle)}</b> · ${plata(l.precio)} c/u</div></div>
+      <div class="ci-price">${plata(l.sub)}</div>
+      <div class="ci-actions"><button class="qty-btn" onclick="cantCarrito(${l.idx},-1)" aria-label="Menos">−</button><span class="qty-val">${l.it.cantidad}</span><button class="qty-btn" onclick="cantCarrito(${l.idx},1)" aria-label="Más">+</button></div>
+      <button class="remove-btn" onclick="quitar(${l.idx})">Quitar</button></div>`).join('');
+  $('cartFooter').innerHTML = `<div class="cart-total"><span>Total</span><span>${plata(total())}</span></div>
+    <button class="primary-btn" style="margin-top:12px" onclick="abrirCheckout()">Continuar con mis datos →</button>
+    <button class="link-btn" onclick="cerrarCarrito()">Seguir comprando</button>`;
+}
+function cantCarrito(i, d) { carrito[i].cantidad += d; if (carrito[i].cantidad < 1) carrito.splice(i, 1); else carrito[i].cantidad = Math.min(99, carrito[i].cantidad); guardarCarrito(); renderCarrito(); }
+function quitar(i) { carrito.splice(i, 1); guardarCarrito(); renderCarrito(); }
+function abrirCarrito() { limpiarInvalidos(); renderCarrito(); $('cartOverlay').classList.add('open'); }
+function cerrarCarrito() { $('cartOverlay').classList.remove('open'); }
+
+/* ---------- checkout ---------- */
+function abrirCheckout() {
+  const ls = lineas(); if (!ls.length) return;
+  $('checkoutSummary').innerHTML = ls.map(l => `<div><span>${l.it.cantidad} × ${esc(l.p.nombre)} (T. ${esc(l.it.talle)})</span><span>${plata(l.sub)}</span></div>`).join('')
+    + `<div class="tot"><span>Total a pagar</span><span>${plata(total())}</span></div>`;
+  $('formError').textContent = '';
+  cerrarCarrito(); $('checkoutOverlay').classList.add('open');
+}
+function cerrarCheckout() { $('checkoutOverlay').classList.remove('open'); abrirCarrito(); }
+
+async function pagar(e) {
+  e.preventDefault();
+  const cliente = {
+    nombre: $('fNombre').value.trim(), apellido: $('fApellido').value.trim(),
+    telefono: $('fTel').value.trim(), email: $('fEmail').value.trim(), alumno: $('fAlumno').value.trim()
+  };
+  const err = $('formError');
+  if (!cliente.nombre || !cliente.apellido) { err.textContent = 'Completá nombre y apellido.'; return; }
+  if (cliente.telefono.replace(/\D/g, '').length < 8) { err.textContent = 'Ingresá un teléfono válido con característica.'; return; }
+  if (cliente.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cliente.email)) { err.textContent = 'El email no parece válido.'; return; }
+  err.textContent = '';
+  try { localStorage.setItem('jbc_cliente', JSON.stringify(cliente)); } catch (x) {}
+
+  const btn = $('payBtn'); btn.disabled = true; btn.textContent = 'Conectando con Mercado Pago…';
+  try {
+    const r = await fetch('/api/crear-pago', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cliente, items: carrito })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error(d.error || 'No pudimos iniciar el pago.');
+    location.href = d.url; // a la página de pago de Mercado Pago
+  } catch (x) {
+    err.textContent = x.message || 'Error de conexión. Probá de nuevo.';
+    btn.disabled = false; btn.textContent = 'Pagar con Mercado Pago';
+  }
+}
+
+/* ---------- vuelta desde Mercado Pago ---------- */
+function mostrarResultado() {
+  const q = new URLSearchParams(location.search);
+  const estado = q.get('pago');
+  if (!estado) return;
+  const ref = q.get('external_reference') || '';
+  let html;
+  if (estado === 'ok') {
+    carrito = []; guardarCarrito();
+    html = `<div class="icon">✅</div><h2 style="color:var(--green)">¡Pago aprobado!</h2>
+      <p>Recibimos tu pedido. Te vamos a contactar para coordinar la entrega. Consultas: <a href="https://wa.me/5493413775223" target="_blank" rel="noopener">WhatsApp 341 377-5223</a>.${ref ? `<br><small>Referencia: <b>${esc(ref)}</b></small>` : ''}</p>`;
+  } else if (estado === 'pendiente') {
+    carrito = []; guardarCarrito();
+    html = `<div class="icon">⏳</div><h2>Pago pendiente</h2>
+      <p>Tu pago todavía no se acreditó (por ejemplo, si elegiste pagar en efectivo). Apenas Mercado Pago lo apruebe, tu pedido queda registrado automáticamente.</p>`;
+  } else {
+    html = `<div class="icon">⚠️</div><h2 style="color:var(--red)">El pago no se completó</h2>
+      <p>No se cobró nada. Tu carrito sigue guardado para que lo intentes de nuevo.</p>`;
+  }
+  $('resultBox').innerHTML = html + `<button class="primary-btn" onclick="cerrarResultado()">Aceptar</button>`;
+  $('resultOverlay').classList.add('open');
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+function cerrarResultado() { $('resultOverlay').classList.remove('open'); }
+
+/* ---------- inicio ---------- */
+async function iniciar() {
+  try {
+    const c = JSON.parse(localStorage.getItem('jbc_cliente') || 'null');
+    if (c) { $('fNombre').value = c.nombre || ''; $('fApellido').value = c.apellido || ''; $('fTel').value = c.telefono || ''; $('fEmail').value = c.email || ''; $('fAlumno').value = c.alumno || ''; }
+  } catch (x) {}
+  actualizarContador();
+  mostrarResultado();
+  if (new URLSearchParams(location.search).has('admin') && !$('adm').classList.contains('open')) abrirAdmin();
+  try {
+    const r = await fetch('/api/catalogo');
+    if (!r.ok) throw new Error();
+    catalogo = await r.json();
+  } catch (x) {
+    $('app').innerHTML = '<div class="state">No pudimos cargar los productos. Recargá la página en un momento.</div>';
+    return;
+  }
+  render();
+}
+/* ---------- panel de administración ---------- */
+const adm = { token: null, cat: null, tab: 'productos', colegio: '' };
+try { adm.token = sessionStorage.getItem('raster_admin'); } catch (e) {}
+const slugify = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+
+async function admApi(accion, datos) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion, token: adm.token, datos }) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && accion !== 'login') { admSalir(); throw new Error(d.error || 'Sesión vencida'); }
+  if (!r.ok) throw new Error(d.error || 'Error de conexión');
+  return d;
+}
+
+function abrirAdmin() { $('adm').classList.add('open'); document.body.style.overflow = 'hidden'; admRender(); if (adm.token && !adm.cat) admCargar(); }
+function cerrarAdmin() { $('adm').classList.remove('open'); document.body.style.overflow = ''; history.replaceState(null, '', location.pathname + location.hash); iniciar(); }
+function admSalir() { adm.token = null; adm.cat = null; try { sessionStorage.removeItem('raster_admin'); } catch (e) {} admRender(); }
+
+async function admLogin(e) {
+  e.preventDefault();
+  const btn = $('admLoginBtn'), msg = $('admLoginMsg');
+  btn.disabled = true; msg.textContent = '';
+  try {
+    const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'login', password: $('admPass').value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'No se pudo ingresar');
+    adm.token = d.token; try { sessionStorage.setItem('raster_admin', d.token); } catch (x) {}
+    admRender(); admCargar();
+  } catch (x) { msg.textContent = x.message; btn.disabled = false; }
+}
+
+async function admCargar() {
+  $('admBody') && ($('admBody').innerHTML = '<div class="state">Cargando…</div>');
+  try {
+    adm.cat = await admApi('catalogo');
+    if (!adm.colegio || !adm.cat.colegios.some(c => c.id === adm.colegio)) adm.colegio = (adm.cat.colegios[0] || {}).id || '';
+    admRender();
+  } catch (x) { $('admBody') && ($('admBody').innerHTML = `<div class="state">${esc(x.message)}</div>`); }
+}
+
+function admRender() {
+  const el = $('adm');
+  if (!adm.token) {
+    el.innerHTML = `<div class="adm-bar"><b>RASTER · Administración</b><button onclick="cerrarAdmin()">Volver a la tienda</button></div>
+      <form class="adm-login" onsubmit="admLogin(event)">
+        <h2>Ingresar</h2><p>Solo para el administrador de la tienda.</p>
+        <input class="adm-in" id="admPass" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+        <div class="adm-msg err" id="admLoginMsg" style="margin:10px 0"></div>
+        <button class="adm-btn" id="admLoginBtn" style="width:100%">Ingresar</button>
+      </form>`;
+    setTimeout(() => $('admPass') && $('admPass').focus(), 50);
+    return;
+  }
+  el.innerHTML = `<div class="adm-bar"><b>RASTER<span class="larga"> · Administración</span></b><span style="display:flex;gap:8px"><button onclick="cerrarAdmin()">Ver tienda</button><button onclick="admSalir()">Salir</button></span></div>
+    <div class="adm-wrap">
+      <div class="adm-tabs"><button class="adm-tab${adm.tab === 'productos' ? ' on' : ''}" onclick="adm.tab='productos';admRender()">Productos y precios</button><button class="adm-tab${adm.tab === 'colegios' ? ' on' : ''}" onclick="adm.tab='colegios';admRender()">Colegios</button></div>
+      <div id="admBody"></div></div>`;
+  if (!adm.cat) { $('admBody').innerHTML = '<div class="state">Cargando…</div>'; return; }
+  adm.tab === 'productos' ? admProductos() : admColegios();
+}
+
+function fotoBox(url, onchange, emoji) {
+  const u = urlSegura(url);
+  return `<div class="adm-foto"><div class="ph">${u ? `<img src="${esc(u)}" alt="">` : emoji}</div>
+    <label>📷 ${u ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" onchange="${onchange}"></label></div>`;
+}
+
+function admProductos() {
+  const c = adm.cat;
+  if (!c.colegios.length) { $('admBody').innerHTML = '<div class="state">Primero cargá un colegio en la pestaña "Colegios".</div>'; return; }
+  const prods = c.productos.filter(p => p.colegio === adm.colegio);
+  $('admBody').innerHTML = `<div class="adm-tools">
+      <select class="adm-in" onchange="adm.colegio=this.value;admRender()">${c.colegios.map(x => `<option value="${esc(x.id)}"${x.id === adm.colegio ? ' selected' : ''}>${esc(x.nombre)}${x.activo ? '' : ' (oculto)'}</option>`).join('')}</select>
+      <button class="adm-btn" onclick="admNuevoProducto()">+ Agregar producto</button></div>
+    ${prods.length ? '' : '<div class="state">Este colegio todavía no tiene productos. Tocá "+ Agregar producto".</div>'}
+    ${prods.map((p, i) => tarjetaProducto(p, c.productos.indexOf(p))).join('')}`;
+}
+
+function tarjetaProducto(p, i) {
+  return `<div class="adm-card${p.activo ? '' : ' oculto'}" id="ap-${i}">
+    ${fotoBox(p.foto, `admFoto(this,'p',${i})`, '👕')}
+    <div class="adm-grid">
+      <div class="adm-f full"><label>Nombre</label><input class="adm-in" name="nombre" value="${esc(p.nombre)}" maxlength="80" placeholder="Ej: Chomba piqué"></div>
+      <div class="adm-f full"><label>Descripción</label><input class="adm-in" name="descripcion" value="${esc(p.descripcion)}" maxlength="200" placeholder="Opcional"></div>
+      <div class="adm-f"><label>Talles de niños</label><input class="adm-in" name="talles_ninos" value="${esc(p.talles_ninos.join(', '))}" placeholder="4, 6, 8, 10, 12, 14"><small>Separados por coma</small></div>
+      <div class="adm-f"><label>Precio niños ($)</label><input class="adm-in" name="precio_ninos" type="number" min="0" step="100" inputmode="numeric" value="${p.precio_ninos || ''}"></div>
+      <div class="adm-f"><label>Talles de adultos</label><input class="adm-in" name="talles_adultos" value="${esc(p.talles_adultos.join(', '))}" placeholder="S, M, L, XL"><small>Si tiene un solo precio, dejá esto vacío</small></div>
+      <div class="adm-f"><label>Precio adultos ($)</label><input class="adm-in" name="precio_adultos" type="number" min="0" step="100" inputmode="numeric" value="${p.precio_adultos || ''}"></div>
+      <div class="adm-foot full"><label class="adm-chk"><input type="checkbox" name="activo"${p.activo ? ' checked' : ''}> Visible en la tienda</label>
+        <button class="adm-btn" onclick="admGuardarProducto(${i})">Guardar</button><span class="adm-msg" id="apm-${i}">${p.id ? '' : 'Nuevo, sin guardar'}</span></div>
+    </div></div>`;
+}
+
+function admNuevoProducto() {
+  adm.cat.productos.push({ colegio: adm.colegio, id: '', nombre: '', descripcion: '', foto: '', talles_ninos: [], precio_ninos: 0, talles_adultos: [], precio_adultos: 0, activo: true });
+  admRender();
+  const ultimo = document.querySelector('#admBody .adm-card:last-child'); if (ultimo) { ultimo.scrollIntoView({ behavior: 'smooth' }); ultimo.querySelector('input[name=nombre]').focus(); }
+}
+
+function leerCampos(card) {
+  const o = {}; card.querySelectorAll('[name]').forEach(f => o[f.name] = f.type === 'checkbox' ? f.checked : f.value); return o;
+}
+
+async function admGuardarProducto(i) {
+  const p = adm.cat.productos[i], card = $('ap-' + i), msg = $('apm-' + i), btn = card.querySelector('.adm-btn');
+  const v = leerCampos(card);
+  let id = p.id;
+  if (!id) { // producto nuevo: id a partir del nombre, sin pisar otro del mismo colegio
+    const base = slugify(v.nombre) || 'producto'; id = base; let n = 2;
+    while (adm.cat.productos.some(x => x !== p && x.colegio === p.colegio && x.id === id)) id = base + '-' + n++;
+  }
+  btn.disabled = true; msg.className = 'adm-msg'; msg.textContent = 'Guardando…';
+  try {
+    const datos = { ...v, colegio: p.colegio, id, foto: p.foto };
+    const r = await admApi('guardarProducto', datos);
+    Object.assign(p, { id: r.id, nombre: v.nombre.trim(), descripcion: v.descripcion.trim(), activo: v.activo,
+      talles_ninos: v.talles_ninos.split(/[,;]/).map(s => s.trim()).filter(Boolean), precio_ninos: Number(v.precio_ninos) || 0,
+      talles_adultos: v.talles_adultos.split(/[,;]/).map(s => s.trim()).filter(Boolean), precio_adultos: Number(v.precio_adultos) || 0 });
+    card.classList.toggle('oculto', !v.activo);
+    msg.className = 'adm-msg ok'; msg.textContent = '✓ Guardado. En la tienda se ve en 1 minuto.';
+  } catch (x) { msg.className = 'adm-msg err'; msg.textContent = x.message; }
+  btn.disabled = false;
+}
+
+function admColegios() {
+  const c = adm.cat;
+  $('admBody').innerHTML = `<div class="adm-tools"><span style="flex:1;color:var(--gray);font-size:13px">Cada colegio tiene su link directo: <b>${esc(location.origin)}/#/id-del-colegio</b></span><button class="adm-btn" onclick="admNuevoColegio()">+ Agregar colegio</button></div>
+    ${c.colegios.map((x, i) => `<div class="adm-card${x.activo ? '' : ' oculto'}" id="ac-${i}">
+      ${fotoBox(x.logo, `admFoto(this,'c',${i})`, '🏫')}
+      <div class="adm-grid">
+        <div class="adm-f full"><label>Nombre del colegio</label><input class="adm-in" name="nombre" value="${esc(x.nombre)}" maxlength="80" placeholder="Ej: Colegio San José"></div>
+        <div class="adm-f full"><label>Subtítulo</label><input class="adm-in" name="subtitulo" value="${esc(x.subtitulo)}" maxlength="100" placeholder="Ej: Nivel inicial y primario"></div>
+        <div class="adm-f"><label>Color del colegio</label><div class="adm-color"><input type="color" name="color" value="${colorSeguro(x.color) && x.color.length === 7 ? esc(x.color) : '#1D4ED8'}"><small>Se usa en su tarjeta y su portada</small></div></div>
+        <div class="adm-f"><label>Link</label><input class="adm-in" value="${x.id ? esc('/#/' + x.id) : 'Se crea al guardar'}" readonly></div>
+        <div class="adm-foot full"><label class="adm-chk"><input type="checkbox" name="activo"${x.activo ? ' checked' : ''}> Visible en la tienda</label>
+          <button class="adm-btn" onclick="admGuardarColegio(${i})">Guardar</button><span class="adm-msg" id="acm-${i}">${x.id ? '' : 'Nuevo, sin guardar'}</span></div>
+      </div></div>`).join('')}`;
+}
+
+function admNuevoColegio() {
+  adm.cat.colegios.push({ id: '', nombre: '', subtitulo: '', logo: '', color: '#1D4ED8', activo: true });
+  admRender();
+  const ultimo = document.querySelector('#admBody .adm-card:last-child'); if (ultimo) { ultimo.scrollIntoView({ behavior: 'smooth' }); ultimo.querySelector('input[name=nombre]').focus(); }
+}
+
+async function admGuardarColegio(i) {
+  const c = adm.cat.colegios[i], card = $('ac-' + i), msg = $('acm-' + i), btn = card.querySelector('.adm-btn');
+  const v = leerCampos(card);
+  let id = c.id;
+  if (!id) { const base = slugify(v.nombre) || 'colegio'; id = base; let n = 2; while (adm.cat.colegios.some(x => x !== c && x.id === id)) id = base + '-' + n++; }
+  btn.disabled = true; msg.className = 'adm-msg'; msg.textContent = 'Guardando…';
+  try {
+    const r = await admApi('guardarColegio', { ...v, id, logo: c.logo });
+    const nuevo = !c.id;
+    Object.assign(c, { id: r.id, nombre: v.nombre.trim(), subtitulo: v.subtitulo.trim(), color: v.color, activo: v.activo });
+    if (nuevo) { adm.colegio = r.id; admRender(); const m = $('acm-' + i); if (m) { m.className = 'adm-msg ok'; m.textContent = '✓ Guardado. Ya podés cargarle productos.'; } return; }
+    card.classList.toggle('oculto', !v.activo);
+    msg.className = 'adm-msg ok'; msg.textContent = '✓ Guardado. En la tienda se ve en 1 minuto.';
+  } catch (x) { msg.className = 'adm-msg err'; msg.textContent = x.message; }
+  btn.disabled = false;
+}
+
+// Achica la foto en el celular/PC antes de subirla (máx. 1200 px, JPG), así sube rápido.
+function achicarFoto(file) {
+  return new Promise((ok, mal) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1200, k = Math.min(1, max / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(u); ok(cv.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); mal(new Error('No se pudo leer la imagen')); };
+    img.src = u;
+  });
+}
+
+async function admFoto(input, tipo, i) {
+  const file = input.files && input.files[0]; if (!file) return;
+  const item = tipo === 'p' ? adm.cat.productos[i] : adm.cat.colegios[i];
+  const msg = $((tipo === 'p' ? 'apm-' : 'acm-') + i), box = input.closest('.adm-foto');
+  msg.className = 'adm-msg'; msg.textContent = 'Subiendo foto…';
+  try {
+    const base64 = await achicarFoto(file);
+    const r = await admApi('subirFoto', { base64, tipo: 'image/jpeg', nombre: item.nombre || 'foto' });
+    if (tipo === 'p') item.foto = r.url; else item.logo = r.url;
+    box.querySelector('.ph').innerHTML = `<img src="${esc(r.url)}" alt="">`;
+    box.querySelector('label').firstChild.textContent = '📷 Cambiar foto';
+    msg.textContent = 'Foto subida. Tocá "Guardar" para aplicarla.';
+  } catch (x) { msg.className = 'adm-msg err'; msg.textContent = x.message; }
+  input.value = '';
+}
+
+/* ---------- melodía de bienvenida ---------- */
+// Si querés usar un audio propio, pegá acá el link a un MP3 (ej: subido a la carpeta public como /jingle.mp3).
+// Vacío = suena la melodía generada por la página.
+const MELODIA_URL = '';
+let sonidoOn = true;
+try { sonidoOn = localStorage.getItem('jbc_sonido') !== 'off'; } catch (e) {}
+let yaSono = false;
+try { yaSono = sessionStorage.getItem('jbc_sono') === '1'; } catch (e) {}
+let audioCtx = null, audioMp3 = null;
+
+function pintarBotonSonido() { $('soundBtn').textContent = sonidoOn ? '🔊' : '🔇'; }
+
+function tocarMelodia() {
+  if (MELODIA_URL) {
+    audioMp3 = audioMp3 || new Audio(MELODIA_URL);
+    audioMp3.volume = 0.5; audioMp3.currentTime = 0;
+    audioMp3.play().catch(() => {});
+    return;
+  }
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t0 = audioCtx.currentTime + 0.05;
+    const master = audioCtx.createGain(); master.gain.value = 0.18; master.connect(audioCtx.destination);
+    // Melodía original: [frecuencia Hz, inicio (s), duración (s)]
+    const notas = [
+      [523.25, 0.00, 0.18], [659.25, 0.18, 0.18], [783.99, 0.36, 0.18], [1046.5, 0.54, 0.36],
+      [987.77, 0.95, 0.15], [880.00, 1.10, 0.15], [783.99, 1.25, 0.30],
+      [880.00, 1.60, 0.18], [1046.5, 1.78, 0.18], [1318.5, 1.96, 0.70]
+    ];
+    const bajos = [[261.63, 0.00, 0.9], [349.23, 0.95, 0.65], [392.00, 1.60, 1.1]];
+    const nota = (f, ini, dur, tipo, vol) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = tipo; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + ini);
+      g.gain.linearRampToValueAtTime(vol, t0 + ini + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + ini + dur);
+      o.connect(g); g.connect(master); o.start(t0 + ini); o.stop(t0 + ini + dur + 0.05);
+    };
+    notas.forEach(([f, i, d]) => nota(f, i, d, 'triangle', 0.9));
+    bajos.forEach(([f, i, d]) => nota(f, i, d, 'sine', 0.5));
+  } catch (e) {}
+}
+
+// Los navegadores no permiten sonido hasta que la persona toca la página: suena en el primer toque.
+function bienvenidaSonora() {
+  if (yaSono || !sonidoOn || $('adm').classList.contains('open')) return;
+  yaSono = true;
+  try { sessionStorage.setItem('jbc_sono', '1'); } catch (e) {}
+  tocarMelodia();
+}
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
+  if (e.target && e.target.id === 'soundBtn') return;
+  bienvenidaSonora();
+}, { once: true, capture: true }));
+
+function alternarSonido() {
+  sonidoOn = !sonidoOn;
+  try { localStorage.setItem('jbc_sonido', sonidoOn ? 'on' : 'off'); } catch (e) {}
+  pintarBotonSonido();
+  if (sonidoOn) { yaSono = true; tocarMelodia(); }
+  else if (audioMp3) audioMp3.pause();
+  toast(sonidoOn ? '🔊 Música activada' : '🔇 Música desactivada');
+}
+pintarBotonSonido();
+
+iniciar();
+</script>
+</body>
+</html>

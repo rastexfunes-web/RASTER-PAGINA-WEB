@@ -1,0 +1,10 @@
+{
+  "name": "raster-uniformes-tienda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda online RASTER Uniformes - varios colegios, Mercado Pago Checkout Pro y pedidos en Google Sheets",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "mercadopago": "^2.0.0"
+  }
+}
